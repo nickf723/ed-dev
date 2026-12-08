@@ -82,7 +82,7 @@ export default function FormalScienceHub({ nodes }: { nodes: readonly FormalHubN
   const branches = buildNodes(nodes);
 
   return (
-    <main className="relative min-h-screen overflow-x-hidden bg-[#050505] text-slate-100 selection:bg-[#ff4136]/30 lg:h-screen lg:overflow-hidden">
+    <main className="relative min-h-[var(--atlas-view)] overflow-x-hidden bg-[#050505] text-slate-100 selection:bg-[#ff4136]/30">
       <div className="pointer-events-none fixed inset-0 z-0">
         <GameOfLifeBackground />
         <FormalNetworkBackground />
@@ -93,7 +93,7 @@ export default function FormalScienceHub({ nodes }: { nodes: readonly FormalHubN
       <div className="pointer-events-none fixed inset-0 z-[1] bg-[radial-gradient(circle_at_78%_12%,rgba(255,65,54,0.08),transparent_27%),radial-gradient(circle_at_16%_78%,rgba(255,65,54,0.035),transparent_25%),linear-gradient(to_bottom,rgba(5,5,5,0.04),rgba(5,5,5,0.36))]" />
       <div className="pointer-events-none fixed inset-0 z-[2] opacity-20 [background-image:repeating-linear-gradient(0deg,transparent_0px,transparent_3px,rgba(255,255,255,0.018)_4px)]" />
 
-      <div className="relative z-10 mx-auto flex min-h-screen w-full max-w-[1500px] flex-col px-4 py-4 sm:px-6 lg:h-screen lg:min-h-0 lg:px-8 lg:py-5">
+      <div className="relative z-10 mx-auto flex min-h-[var(--atlas-view)] w-full max-w-[1500px] flex-col px-4 py-4 sm:px-6 lg:px-8 lg:py-5">
         <DomainPageHeader
           breadcrumbs={[
             { label: "Home", href: "/" },

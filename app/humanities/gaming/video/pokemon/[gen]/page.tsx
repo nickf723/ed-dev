@@ -13,7 +13,7 @@ const REGIONS = [
 ];
 
 // In Next.js App Router, dynamic params are passed as props to the page component
-export default async function RegionalDexPage({ params }: { params: { gen: string } }) {
+export default async function RegionalDexPage({ params }: { params: Promise<{ gen: string }> }) {
     // Await the params before using them (Next.js 15+ requirement)
     const { gen } = await params;
     

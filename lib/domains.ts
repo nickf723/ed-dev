@@ -123,11 +123,11 @@ export const DOMAINS: DomainDefinition[] = [
     icon: LinkIcon,
     tags: ["Cognitive Science", "Bioinformatics", "Mechatronics", "Complexity"],
     theme: {
-      rgb: "251, 146, 60",
+      rgb: "255, 132, 54",
       text: "text-orange-400",
       border: "border-orange-500/50",
       background: "bg-orange-500/20",
-      sidebar: "text-orange-400 border-orange-500/30 bg-orange-500/10 shadow-[0_0_15px_rgba(251,146,60,0.10)]",
+      sidebar: "text-orange-400 border-orange-500/30 bg-orange-500/10 shadow-[0_0_15px_rgba(255,132,54,0.10)]",
     },
   },
 ];

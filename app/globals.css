@@ -216,3 +216,44 @@
   animation: shake 0.2s ease-in-out 2;
 }
 
+
+/* Keep the classic scrollbar slot through short maps and long lessons alike. */
+html { scrollbar-gutter: stable; }
+@supports not (scrollbar-gutter: stable) {
+  html { overflow-y: scroll; }
+}
+[data-site-shell] {
+  --atlas-return-height: 3.25rem;
+  --atlas-view: calc(100svh - var(--atlas-return-height));
+}
+.atlas-return-bar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  flex: 0 0 var(--atlas-return-height);
+  min-width: 0;
+  padding: 0 12px 0 64px;
+  background: rgb(5 9 15 / .95);
+  border-bottom: 1px solid rgba(var(--domain-rgb), .22);
+}
+.atlas-return-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  min-width: 0;
+  color: #e3ebf4;
+  font-size: .875rem;
+  font-weight: 600;
+  border-radius: 4px;
+  padding: 4px 10px;
+}
+.atlas-return-link svg { flex-shrink: 0; color: var(--domain-accent); }
+.atlas-return-link span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.atlas-return-link:hover { background: rgba(var(--domain-rgb), .13); }
+.atlas-return-link:focus-visible { outline: 2px solid var(--domain-accent); outline-offset: 2px; }
+@media (min-width: 768px) {
+  .atlas-return-bar { padding-inline: clamp(16px, 2.4vw, 32px); }
+}

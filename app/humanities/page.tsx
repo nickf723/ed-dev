@@ -191,7 +191,7 @@ export default function HumanitiesPage() {
     : undefined;
 
   return (
-    <main className="relative min-h-screen overflow-x-hidden bg-[#090708] text-stone-100 selection:bg-amber-300/25">
+    <main className="relative min-h-[var(--atlas-view)] overflow-x-hidden bg-[#090708] text-stone-100 selection:bg-amber-300/25">
       <HumanitiesBackground />
 
       <div className="relative z-10 mx-auto w-full max-w-[1420px] px-4 pb-14 sm:px-6 lg:px-8">

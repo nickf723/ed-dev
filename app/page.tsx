@@ -5,7 +5,7 @@ import WireframeBackground from "./_homepage/WireframeBackground";
 
 export default function Home() {
   return (
-    <main className="relative min-h-screen overflow-x-hidden bg-[#020407] text-slate-100 selection:bg-cyan-300/25">
+    <main className="relative min-h-[100svh] overflow-x-hidden bg-[#020407] text-slate-100 selection:bg-cyan-300/25">
       <div className="pointer-events-none fixed inset-0 z-0">
         <NetworkBackground />
         <LibraryBackground />
@@ -17,7 +17,7 @@ export default function Home() {
       />
       <div className="pointer-events-none fixed inset-x-0 top-0 z-0 h-px bg-gradient-to-r from-transparent via-cyan-100/20 to-transparent" />
 
-      <div className="relative z-10 mx-auto flex min-h-screen w-full max-w-[1580px] flex-col px-4 py-5 sm:px-6 lg:px-8 lg:py-6">
+      <div className="relative z-10 mx-auto flex min-h-[100svh] w-full max-w-[1580px] flex-col px-4 pb-4 pt-16 sm:px-6 md:py-5 lg:px-8 lg:py-6">
         <header className="relative z-20 shrink-0 border-b border-white/[0.055] pb-4">
           <div className="flex flex-col items-center justify-between gap-3 text-center lg:flex-row lg:text-left">
             <div>
@@ -31,7 +31,7 @@ export default function Home() {
 
             <div className="max-w-[450px] lg:text-right">
               <p className="text-[13px] leading-6 text-slate-400 sm:text-[14px]">
-                Six primary domains. Hover to inspect a field, then enter it to explore its curriculum map.
+                Start with one of six domains, then follow its branches into the curriculum.
               </p>
               <div className="mt-2 font-mono text-[9px] uppercase tracking-[0.11em] text-slate-700">
                 inspect → enter → explore

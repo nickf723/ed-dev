@@ -12,7 +12,7 @@ import { ludologyVocab, gameDesignVocab } from '@/app/_data/vocab/_registry'; //
 // ============================================================================
 // THE SCRIBE HOOK: Machine-readable context for the AI Research Agent
 // ============================================================================
-export const SCRIBE_METADATA = {
+const SCRIBE_METADATA = {
     domain: "Humanities",
     subDomain: "Game Studies",
     topic: "Ludology",

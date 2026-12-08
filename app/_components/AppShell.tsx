@@ -2,12 +2,13 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type CSSProperties } from "react";
-import MainContent from "@/app/_components/MainContent";
+import MainContent, { type ParentDestination } from "@/app/_components/MainContent";
 import MasteryDock from "@/app/_components/MasteryDock";
 import PagePolicyProvider from "@/app/_components/PagePolicyProvider";
 import Sidebar from "@/app/_components/Sidebar";
+import { normalizeCurriculumPath } from "@/lib/curriculum/route";
 import { getDomainForPath } from "@/lib/domains";
-import type { NavigationSection } from "@/lib/navigation";
+import type { NavigationItem, NavigationSection } from "@/lib/navigation";
 import type { PagePolicyRouteSnapshot } from "@/lib/page-policy-snapshot";
 
 const DEVTOOLS_SESSION_KEY = "educationstation:developer-tools";
@@ -23,6 +24,35 @@ type AppShellProps = {
   navigationData: NavigationSection[];
   pagePolicyRoutes: PagePolicyRouteSnapshot;
 };
+
+function parentDestination(
+  pathname: string,
+  navigation: NavigationSection[],
+): ParentDestination | undefined {
+  const route = normalizeCurriculumPath(pathname);
+  if (route === "/") return undefined;
+  const home = { label: "the domain map", href: "/" };
+  let best = home;
+  let matchLength = 0;
+  function visit(items: NavigationItem[], parent: ParentDestination): ParentDestination | undefined {
+    for (const item of items) {
+      const href = normalizeCurriculumPath(item.href);
+      if (href === "/") continue;
+      if (route === href) return parent;
+      if (href.length > matchLength && route.startsWith(href + "/")) {
+        matchLength = href.length;
+        best = { label: item.label, href };
+      }
+      const descendant = item.children && visit(item.children, { label: item.label, href });
+      if (descendant) return descendant;
+    }
+  }
+  for (const section of navigation) {
+    const exact = visit(section.items, home);
+    if (exact) return exact;
+  }
+  return best;
+}
 
 export default function AppShell({
   children,
@@ -41,29 +71,19 @@ export default function AppShell({
   const isKnowledgeStudio = pathname === "/studio" || pathname.startsWith("/studio/");
 
   useEffect(() => {
-    if (DEVTOOLS_DEFAULT) {
-      setDeveloperToolsEnabled(true);
-      return;
-    }
+    if (DEVTOOLS_DEFAULT) return;
 
-    const params = new URLSearchParams(window.location.search);
-    const requestedState = params.get("devtools");
-
-    if (requestedState === "1") {
-      window.sessionStorage.setItem(DEVTOOLS_SESSION_KEY, "1");
-      setDeveloperToolsEnabled(true);
-      return;
-    }
-
-    if (requestedState === "0") {
-      window.sessionStorage.removeItem(DEVTOOLS_SESSION_KEY);
-      setDeveloperToolsEnabled(false);
-      return;
-    }
-
-    setDeveloperToolsEnabled(
-      window.sessionStorage.getItem(DEVTOOLS_SESSION_KEY) === "1",
-    );
+    const nextFrame = requestAnimationFrame(() => {
+      const requested = new URLSearchParams(window.location.search).get("devtools");
+      try {
+        if (requested === "1") window.sessionStorage.setItem(DEVTOOLS_SESSION_KEY, "1");
+        if (requested === "0") window.sessionStorage.removeItem(DEVTOOLS_SESSION_KEY);
+        setDeveloperToolsEnabled(window.sessionStorage.getItem(DEVTOOLS_SESSION_KEY) === "1");
+      } catch {
+        setDeveloperToolsEnabled(requested === "1");
+      }
+    });
+    return () => cancelAnimationFrame(nextFrame);
   }, [pathname]);
 
   if (isKnowledgeStudio) return <>{children}</>;
@@ -84,7 +104,7 @@ export default function AppShell({
           isCollapsed={isSidebarCollapsed}
           onCollapsedChange={setIsSidebarCollapsed}
         />
-        <MainContent isCollapsed={isSidebarCollapsed}>{children}</MainContent>
+        <MainContent isCollapsed={isSidebarCollapsed} parent={parentDestination(pathname, navigationData)}>{children}</MainContent>
         <MasteryDock />
       </div>
     </PagePolicyProvider>

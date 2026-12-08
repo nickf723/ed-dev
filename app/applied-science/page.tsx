@@ -159,7 +159,7 @@ export default function AppliedSciencePage() {
   });
 
   return (
-    <main className="relative min-h-screen overflow-x-hidden bg-[#07060a] text-slate-100 selection:bg-violet-400/25 xl:h-screen xl:overflow-hidden">
+    <main className="relative min-h-[var(--atlas-view)] overflow-x-hidden bg-[#07060a] text-slate-100 selection:bg-violet-400/25">
       <div className="pointer-events-none fixed inset-0 z-0 opacity-70 saturate-100">
         <InfrastructureBackground />
       </div>
@@ -167,7 +167,7 @@ export default function AppliedSciencePage() {
       <div className="pointer-events-none fixed inset-0 z-[1] opacity-35 [background-image:linear-gradient(rgba(167,139,250,0.028)_1px,transparent_1px),linear-gradient(90deg,rgba(167,139,250,0.028)_1px,transparent_1px)] [background-size:42px_42px]" />
       <div className="pointer-events-none fixed inset-0 z-[1] bg-[linear-gradient(to_bottom,rgba(7,6,10,0.01),rgba(7,6,10,0.34))]" />
 
-      <div className="relative z-10 mx-auto flex min-h-screen w-full max-w-[1500px] flex-col px-4 py-4 sm:px-6 xl:h-screen xl:min-h-0 xl:px-8 xl:py-5">
+      <div className="relative z-10 mx-auto flex min-h-[var(--atlas-view)] w-full max-w-[1500px] flex-col px-4 py-4 sm:px-6 xl:px-8 xl:py-5">
         <DomainPageHeader
           breadcrumbs={[
             { label: "Home", href: "/" },

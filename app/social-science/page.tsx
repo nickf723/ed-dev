@@ -150,7 +150,7 @@ export default function SocialSciencesPage() {
   const byHref = new Map(social.children.map((node) => [node.href, node]));
 
   return (
-    <main className="relative min-h-screen overflow-x-hidden bg-[#050711] text-slate-100 selection:bg-blue-300/25">
+    <main className="relative min-h-[var(--atlas-view)] overflow-x-hidden bg-[#050711] text-slate-100 selection:bg-blue-300/25">
       <div className="pointer-events-none fixed inset-0 z-0">
         <SocialDynamicsBackground />
       </div>
