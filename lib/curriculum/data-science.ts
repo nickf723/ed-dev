@@ -5,6 +5,7 @@ function branch(
   label: string,
   href: string,
   description: string,
+  learningBridges?: CurriculumNode["learningBridges"],
 ): CurriculumNode {
   return {
     id,
@@ -14,6 +15,7 @@ function branch(
     domainId: "formal",
     status: "placeholder",
     pageKind: "unit",
+    learningBridges,
   };
 }
 
@@ -44,6 +46,7 @@ export const DATA_SCIENCE_CURRICULUM: CurriculumNode = {
       "Statistical Modeling & Inference",
       "/formal-science/data-science/statistics",
       "Probability models, estimation, uncertainty, regression, hypothesis testing, model assumptions, sampling variation, and statistical reasoning from data.",
+      [{ relation: "foundation", targetId: "formal.mathematics.statistics.inferential" }],
     ),
     branch(
       "formal.data-science.machine-learning",

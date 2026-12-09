@@ -2,6 +2,7 @@ import Link from "next/link";
 import DomainPageHeader from "@/app/_components/DomainPageHeader";
 import { SceneFrame, Surface } from "@/app/_page-system/scene";
 import { requireCurriculumPageContext } from "@/lib/curriculum/page-context";
+import { curriculumRegistry } from "@/lib/curriculum/registry";
 import type { CurriculumNode } from "@/lib/curriculum/types";
 import {
   ArrowDown,
@@ -207,7 +208,27 @@ function DataRoute({ branch, side }: { branch: CurriculumNode; side: "left" | "r
       </div>
     </div>
   );
-  return planned ? <div aria-disabled="true">{content}</div> : <Link href={branch.href}>{content}</Link>;
+  const bridges = curriculumRegistry.learningBridgesFor(branch.id);
+  return (
+    <div>
+      {planned ? <div>{content}</div> : <Link href={branch.href}>{content}</Link>}
+      {bridges.map(({ relation, target }) => (
+        <Link
+          key={target.id}
+          href={target.href}
+          className="flex min-h-11 items-center justify-between gap-3 border-b border-cyan-100/15 bg-cyan-950/30 px-3 py-2 text-sm text-cyan-50 underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300"
+        >
+          <span>
+            <span className="block text-[11px] text-cyan-200/80">
+              {relation === "foundation" ? "Available now · math foundation" : "Available now · application"}
+            </span>
+            {target.label}
+          </span>
+          <ArrowRight size={15} className="shrink-0" aria-hidden="true" />
+        </Link>
+      ))}
+    </div>
+  );
 }
 
 function QuestionCore() {

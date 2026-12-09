@@ -217,6 +217,25 @@ assertUnique(
 );
 validatePrerequisites();
 
+const learningBridgesById = new Map(
+  nodes.flatMap((source) => {
+    if (!source.learningBridges?.length) return [];
+    const seen = new Set<string>();
+    const bridges = source.learningBridges.map(({ targetId, relation }) => {
+      const target = byId.get(targetId);
+      if (!target || target.status === "placeholder") {
+        throw new Error(`Curriculum learning bridge ${source.id} has no active target: ${targetId}`);
+      }
+      if (targetId === source.id || seen.has(targetId)) {
+        throw new Error(`Duplicate or self-directed learning bridge ${source.id} → ${targetId}`);
+      }
+      seen.add(targetId);
+      return { relation, target };
+    });
+    return [[source.id, bridges] as const];
+  }),
+);
+
 export const curriculumRegistry = {
   snapshot(): CurriculumRegistrySnapshot {
     return { domains: curriculumDomains, nodes };
@@ -240,6 +259,11 @@ export const curriculumRegistry = {
 
   parentFor(id: string): CurriculumNode | undefined {
     return parentById.get(id);
+  },
+
+  /** Resolve by stable ID; paths, parents and progress remain canonical. */
+  learningBridgesFor(id: string) {
+    return learningBridgesById.get(id) ?? [];
   },
 
   prerequisitesFor(id: string): readonly CurriculumNode[] {

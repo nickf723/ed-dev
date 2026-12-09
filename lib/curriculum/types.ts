@@ -23,6 +23,12 @@ export type CurriculumPageKind =
  * Keeping those relationships separate lets the curriculum remain a familiar
  * nested sitemap while also growing into a prerequisite DAG over time.
  */
+/** A learning bridge, not a second canonical parent or required mastery edge. */
+export type CurriculumLearningBridge = {
+  targetId: string;
+  relation: "foundation" | "application";
+};
+
 export type CurriculumNode = {
   id: string;
   label: string;
@@ -32,6 +38,7 @@ export type CurriculumNode = {
   status?: CurriculumNodeStatus;
   pageKind?: CurriculumPageKind;
   prerequisiteIds?: readonly string[];
+  learningBridges?: readonly CurriculumLearningBridge[];
   children?: readonly CurriculumNode[];
 };
 

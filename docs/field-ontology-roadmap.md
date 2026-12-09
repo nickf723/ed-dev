@@ -73,3 +73,9 @@ The remaining ideas strengthen existing branches without needing first-order sta
 6. Add redirects if an existing route moves.
 7. Validate sidebar ancestry, breadcrumbs, vocabulary aggregation, and page context.
 8. Commit and push the coherent migration to `main`.
+
+## Related learning without duplicating a page
+
+Use a curriculum learning bridge when a page in one branch already teaches a foundation or application useful in another. Store the target’s stable curriculum ID, not a copied path or second lesson. A bridge does not change either node’s parent, its planned or active status, or the prerequisites checked by the registry. Targets must be active; the registry rejects missing, planned, duplicate, and self-link targets.
+
+The first example is Data Science’s planned **Statistical Modeling & Inference** unit. It stays planned while its available math foundation links to **Statistical Inference** under Mathematics → Statistics. Students get the same interactive lesson and canonical breadcrumbs whichever route they took to find it. The Data Science unit is still free to develop its own modeling applications later.
