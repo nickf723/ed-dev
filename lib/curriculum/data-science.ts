@@ -35,12 +35,15 @@ export const DATA_SCIENCE_CURRICULUM: CurriculumNode = {
       "/formal-science/data-science/collection-wrangling",
       "Measurement, sampling, schemas, missingness, joins, cleaning, validation, transformation, documentation, provenance, and the preparation of analysis-ready data.",
     ),
-    branch(
-      "formal.data-science.exploration",
-      "Exploratory Data Analysis",
-      "/formal-science/data-science/exploration",
-      "Distributions, summaries, relationships, anomalies, grouping, visualization, dimensionality, and the iterative process of discovering what a dataset can and cannot reveal.",
-    ),
+    {
+      ...branch(
+        "formal.data-science.exploration",
+        "Exploratory Data Analysis",
+        "/formal-science/data-science/exploration",
+        "Start by comparing two distributions with the same mean. Then use the shape and upper tail to decide which route most often met a delivery deadline.",
+      ),
+      status: "active",
+    },
     branch(
       "formal.data-science.statistics",
       "Statistical Modeling & Inference",
